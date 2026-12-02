@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <meta name="description"
+        content="Discover brand new, foreign used and Nigerian used vehicles at SANIT GLOBAL AUTO'S LTD.">
+
+    <title>SANIT GLOBAL AUTO'S LTD | Premium Automobile Dealership</title>
+    
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/loading.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         LOADING SCREEN
+    ====================================== -->
+
+    <section class="loading-screen" id="loadingScreen">
+
+        <div class="loading-background"></div>
+        <div class="gold-light"></div>
+
+        <div class="loading-content">
+
+           <div class="logo-emblem">
+
+         <img
+         src="Assets/Logos/sanit-global-logo.jpeg"
+         alt="SANIT GLOBAL AUTO'S LTD Logo">
+
+          </div>
+
+            <div class="logo-reveal">
+
+                <h1>SANIT GLOBAL AUTO'S LTD</h1>
+
+                <p>DRIVE YOUR DREAMS. EXPERIENCE EXCELLENCE.</p>
+
+                <div class="logo-line"></div>
+
+            </div>
+
+            <div class="loading-information">
+
+                <div class="loading-progress">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <p id="loadingText">PREPARING YOUR EXPERIENCE</p>
+
+            </div>
+
+        </div>
+
+        <button class="skip-loading" id="skipLoading">
+            SKIP INTRO
+        </button>
+
+    </section>
+
+
+    <!-- =====================================
+         MAIN WEBSITE
+    ====================================== -->
+
+    <main class="website" id="website">
+
+
+        <!-- HEADER -->
+
+        <header class="main-header">
+
+           <a href="index.html" class="brand">
+
+          <img
+          src="Assets/Logos/sanit-global-logo.jpeg"
+          alt="SANIT GLOBAL AUTO'S LTD Logo"
+          class="brand-logo">
+
+         <span class="brand-name">
+         SANIT GLOBAL AUTO'S LTD
+         <small>DRIVE YOUR DREAMS</small>
+         </span>
+
+         </a>
+
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <nav class="main-navigation" id="mainNavigation">
+
+                <a href="#home">Home</a>
+                <a href="#collection">Browse Cars</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+
+            <a href="Customer/login.html" class="header-login">
+                SIGN IN
+            </a>
+
+        </header>
+
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="hero-subtitle">
+                    YOUR TRUSTED AUTOMOBILE DESTINATION
+                </span>
+
+                <h1>
+                    FIND YOUR
+                    <span>PERFECT DRIVE.</span>
+                </h1>
+
+                <p class="hero-description">
+
+                    Discover quality brand-new and carefully
+                    selected used vehicles. From everyday
+                    comfort to luxury performance, find the
+                    perfect vehicle at SANIT GLOBAL AUTO'S LTD.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="#collection" class="gold-button">
+                        EXPLORE OUR COLLECTION
+                    </a>
+
+                    <a href="#contact" class="outline-button">
+                        CONTACT US
+                    </a>
+
+                </div>
+
+
+                <div class="hero-highlights">
+
+                    <div>
+                        <strong>NEW</strong>
+                        <span>Brand New Cars</span>
+                    </div>
+
+                    <div>
+                        <strong>USED</strong>
+                        <span>Quality Used Cars</span>
+                    </div>
+
+                    <div>
+                        <strong>SG</strong>
+                        <span>Premium Experience</span>
+                    </div>
+
+                    <div>
+                        <strong>EV</strong>
+                        <span>No Fuel No Problem</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             VEHICLE COLLECTION
+        ====================================== -->
+
+        <section class="collection-section" id="collection">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        OUR VEHICLE COLLECTION
+                    </span>
+
+                    <h2>
+                        FIND YOUR NEXT <span>VEHICLE.</span>
+                    </h2>
+
+                    <p>
+                        Explore a selection of vehicles suited
+                        to different lifestyles and budgets.
+                    </p>
+
+                </div>
+
+                <a href="#collection" class="text-link">
+                    EXPLORE COLLECTION
+                </a>
+
+            </div>
+
+
+            <!-- COLLECTION FILTERS -->
+
+            <div class="collection-filters">
+
+                <button class="filter-button active"
+                        data-filter="all">
+                    ALL VEHICLES
+                </button>
+
+                <button class="filter-button"
+                        data-filter="new">
+                    BRAND NEW
+                </button>
+
+                <button class="filter-button"
+                        data-filter="foreign-used">
+                    FOREIGN USED
+                </button>
+
+                <button class="filter-button"
+                        data-filter="nigerian-used">
+                    NIGERIAN USED
+                </button>
+
+            </div>
+
+
+            <!-- VEHICLE CARDS -->
+
+            <div class="vehicle-grid" id="vehicleGrid">
+
+
+                <!-- VEHICLE 1 -->
+
+                <article class="vehicle-card"
+                         data-condition="foreign-used"
+                         data-category="sedan">
+
+                    <div class="vehicle-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85"
+                            alt="Luxury sports car representative vehicle"
+                            loading="lazy">
+
+                        <span class="condition-label foreign">
+                            FOREIGN USED
+                        </span>
+
+                    </div>
+
+                    <div class="vehicle-information">
+
+                        <span class="vehicle-category">
+                            SEDAN
+                        </span>
+
+                        <h3>Toyota Camry</h3>
+
+                        <p class="vehicle-year">
+                            Model year: 2020
+                        </p>
+
+                        <div class="vehicle-specifications">
+
+                            <span>Automatic</span>
+                            <span>Petrol</span>
+                            <span>Used</span>
+
+                        </div>
+
+                        <div class="vehicle-bottom">
+
+                            <span class="vehicle-price">
+                                Enquire for price
+                            </span>
+
+                            <a href="#contact" class="vehicle-link">
+                                ENQUIRE
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VEHICLE 2 -->
+
+                <article class="vehicle-card"
+                         data-condition="new"
+                         data-category="suv">
+
+                    <div class="vehicle-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85"
+                            alt="SUV representative vehicle"
+                            loading="lazy">
+
+                        <span class="condition-label new">
+                            BRAND NEW
+                        </span>
+
+                    </div>
+
+                    <div class="vehicle-information">
+
+                        <span class="vehicle-category">
+                            SUV
+                        </span>
+
+                        <h3>Toyota Highlander</h3>
+
+                        <p class="vehicle-year">
+                            Model year: 2024
+                        </p>
+
+                        <div class="vehicle-specifications">
+
+                            <span>Automatic</span>
+                            <span>Petrol</span>
+                            <span>New</span>
+
+                        </div>
+
+                        <div class="vehicle-bottom">
+
+                            <span class="vehicle-price">
+                                Enquire for price
+                            </span>
+
+                            <a href="#contact" class="vehicle-link">
+                                ENQUIRE
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VEHICLE 3 -->
+
+                <article class="vehicle-card"
+                         data-condition="nigerian-used"
+                         data-category="sedan">
+
+                    <div class="vehicle-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85"
+                            alt="Sedan representative vehicle"
+                            loading="lazy">
+
+                        <span class="condition-label local">
+                            NIGERIAN USED
+                        </span>
+
+                    </div>
+
+                    <div class="vehicle-information">
+
+                        <span class="vehicle-category">
+                            SEDAN
+                        </span>
+
+                        <h3>Honda Accord</h3>
+
+                        <p class="vehicle-year">
+                            Model year: 2018
+                        </p>
+
+                        <div class="vehicle-specifications">
+
+                            <span>Automatic</span>
+                            <span>Petrol</span>
+                            <span>Used</span>
+
+                        </div>
+
+                        <div class="vehicle-bottom">
+
+                            <span class="vehicle-price">
+                                Enquire for price
+                            </span>
+
+                            <a href="#contact" class="vehicle-link">
+                                ENQUIRE
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VEHICLE 4 -->
+
+                <article class="vehicle-card"
+                         data-condition="foreign-used"
+                         data-category="suv">
+
+                    <div class="vehicle-image">
+
+                        <img
+                            src="./Assets/Images/lexusrx350.jpeg"
+                            alt="SUV representative vehicle"
+                            loading="lazy">
+
+                        <span class="condition-label foreign">
+                            FOREIGN USED
+                        </span>
+
+                    </div>
+
+                    <div class="vehicle-information">
+
+                        <span class="vehicle-category">
+                            LUXURY SUV
+                        </span>
+
+                        <h3>Lexus RX 350</h3>
+
+                        <p class="vehicle-year">
+                            Model year: 2019
+                        </p>
+
+                        <div class="vehicle-specifications">
+
+                            <span>Automatic</span>
+                            <span>Petrol</span>
+                            <span>Used</span>
+
+                        </div>
+
+                        <div class="vehicle-bottom">
+
+                            <span class="vehicle-price">
+                                Enquire for price
+                            </span>
+
+                            <a href="#contact" class="vehicle-link">
+                                ENQUIRE
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VEHICLE 5 -->
+
+                <article class="vehicle-card"
+                         data-condition="new"
+                         data-category="sedan">
+
+                    <div class="vehicle-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85"
+                            alt="New vehicle representative image"
+                            loading="lazy">
+
+                        <span class="condition-label new">
+                            BRAND NEW
+                        </span>
+
+                    </div>
+
+                    <div class="vehicle-information">
+
+                        <span class="vehicle-category">
+                            SEDAN
+                        </span>
+
+                        <h3>Toyota Corolla</h3>
+
+                        <p class="vehicle-year">
+                            Model year: 2025
+                        </p>
+
+                        <div class="vehicle-specifications">
+
+                            <span>Automatic</span>
+                            <span>Petrol</span>
+                            <span>New</span>
+
+                        </div>
+
+                        <div class="vehicle-bottom">
+
+                            <span class="vehicle-price">
+                                Enquire for price
+                            </span>
+
+                            <a href="#contact" class="vehicle-link">
+                                ENQUIRE
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VEHICLE 6 -->
+
+                <article class="vehicle-card"
+                         data-condition="nigerian-used"
+                         data-category="suv">
+
+                    <div class="vehicle-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85"
+                            alt="SUV representative image"
+                            loading="lazy">
+
+                        <span class="condition-label local">
+                            NIGERIAN USED
+                        </span>
+
+                    </div>
+
+                    <div class="vehicle-information">
+
+                        <span class="vehicle-category">
+                            LUXURY SUV
+                        </span>
+
+                        <h3>Toyota Prado</h3>
+
+                        <p class="vehicle-year">
+                            Model year: 2017
+                        </p>
+
+                        <div class="vehicle-specifications">
+
+                            <span>Automatic</span>
+                            <span>Diesel</span>
+                            <span>Used</span>
+
+                        </div>
+
+                        <div class="vehicle-bottom">
+
+                            <span class="vehicle-price">
+                                Enquire for price
+                            </span>
+
+                            <a href="#contact" class="vehicle-link">
+                                ENQUIRE
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <p class="demo-notice">
+                Demonstration vehicles for website development.
+                Actual inventory, specifications, condition and
+                availability will be confirmed by the dealership.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             VEHICLE CATEGORIES
+        ====================================== -->
+
+        <section class="categories-section" id="categories">
+
+            <div class="section-heading centered">
+
+                <span class="section-label">
+                    EXPLORE BY CATEGORY
+                </span>
+
+                <h2>
+                    FIND THE RIGHT <span>STYLE.</span>
+                </h2>
+
+                <p>
+                    Explore vehicles that match your needs
+                    and preferences.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="#collection"
+                   class="category-card"
+                   data-category-filter="suv">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80"
+                        alt="SUV">
+
+                    <div>
+                        <h3>SUVs</h3>
+                        <span>EXPLORE VEHICLES →</span>
+                    </div>
+
+                </a>
+
+
+                <a href="#collection"
+                   class="category-card"
+                   data-category-filter="sedan">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80"
+                        alt="Sedan">
+
+                    <div>
+                        <h3>Sedans</h3>
+                        <span>EXPLORE VEHICLES →</span>
+                    </div>
+
+                </a>
+
+
+                <a href="#collection"
+                   class="category-card"
+                   data-category-filter="luxury">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+                        alt="Luxury vehicles">
+
+                    <div>
+                        <h3>Luxury Cars</h3>
+                        <span>EXPLORE VEHICLES →</span>
+                    </div>
+
+                </a>
+
+
+                <a href="#collection"
+                   class="category-card"
+                   data-category-filter="pickup">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=800&q=80"
+                        alt="Pickup trucks">
+
+                    <div>
+                        <h3>Pickup Trucks</h3>
+                        <span>EXPLORE VEHICLES →</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             WHY CHOOSE US
+        ====================================== -->
+
+        <section class="why-section" id="about">
+
+            <div class="section-heading centered">
+
+                <span class="section-label">
+                    THE SANIT GLOBAL AUTO'S LTD DIFFERENCE
+                </span>
+
+                <h2>
+                    WHY CHOOSE <span>US?</span>
+                </h2>
+
+                <p>
+                    A dealership experience built around
+                    quality, transparency and customer satisfaction.
+                </p>
+
+            </div>
+
+
+            <div class="benefit-grid">
+
+                <article class="benefit-card">
+
+                    <span class="benefit-icon">01</span>
+
+                    <h3>Quality Vehicles</h3>
+
+                    <p>
+                        Explore a selection of vehicles with
+                        clear descriptions and condition details.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <span class="benefit-icon">02</span>
+
+                    <h3>Transparent Pricing</h3>
+
+                    <p>
+                        Get clear vehicle pricing and direct
+                        assistance with your enquiries.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <span class="benefit-icon">03</span>
+
+                    <h3>Customer Support</h3>
+
+                    <p>
+                        Receive assistance when making
+                        decisions about your next vehicle.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <span class="benefit-icon">04</span>
+
+                    <h3>Inspection Assistance</h3>
+
+                    <p>
+                        Request an opportunity to inspect
+                        a vehicle before making a purchase.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CUSTOMER TESTIMONIALS
+        ====================================== -->
+
+        <section class="testimonial-section">
+
+            <div class="section-heading centered">
+
+                <span class="section-label">
+                    CUSTOMER EXPERIENCES
+                </span>
+
+                <h2>
+                    BUILT ON <span>TRUST.</span>
+                </h2>
+
+                <p>
+                    We believe every vehicle purchase
+                    should come with confidence.
+                </p>
+
+            </div>
+
+
+            <div class="testimonial-placeholder">
+
+                <div class="testimonial-stars">
+                    ★★★★★
+                </div>
+
+                <h3>Your Experience Matters</h3>
+
+                <p>
+                    Verified customer testimonials will appear
+                    here as customers share their experiences
+                    with SANIT GLOBAL AUTO'S LTD.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             NEWSLETTER
+        ====================================== -->
+
+        <section class="newsletter-section">
+
+            <div class="newsletter-content">
+
+                <span class="section-label">
+                    STAY CONNECTED
+                </span>
+
+                <h2>
+                    NEVER MISS A <span>NEW ARRIVAL.</span>
+                </h2>
+
+                <p>
+                    Stay informed about new vehicles,
+                    dealership announcements and special offers.
+                </p>
+
+                <form id="newsletterForm" class="newsletter-form">
+
+                    <input
+                        type="email"
+                        id="newsletterEmail"
+                        placeholder="Enter your email address"
+                        required>
+
+                    <button type="submit">
+                        SUBSCRIBE
+                    </button>
+
+                </form>
+
+                <p id="newsletterMessage"
+                   class="newsletter-message"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="main-footer" id="contact">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+
+                    <a href="index.html" class="footer-brand">
+                        SANIT GLOBAL AUTO'S LTD
+                    </a>
+
+                    <p>
+                        Drive Your Dreams. Experience Excellence.
+                    </p>
+
+                    <p>
+                        Your destination for quality automobiles.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h3>QUICK LINKS</h3>
+
+                    <a href="#home">Home</a>
+                    <a href="#collection">Browse Cars</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#about">About Us</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h3>VEHICLE COLLECTION</h3>
+
+                    <a href="#collection">Brand New</a>
+                    <a href="#collection">Foreign Used</a>
+                    <a href="#collection">Nigerian Used</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h3>INFORMATION</h3>
+
+                    <a href="#contact">Contact Us</a>
+                    <a href="#contact">Privacy Policy</a>
+                    <a href="#contact">Terms and Conditions</a>
+                    <a href="#contact">FAQs</a>
+
+                </div>
+
+                <div class="footer-links">
+
+                    <h3>Social Media</h3>
+
+                    <a href="https://www.facebook.com" target="_blank">Facebook   <i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank">Instagram  <i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank">YouTube    <i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank">TikTok     <i class="fa-brands fa-tiktok"></i></a>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 SANIT GLOBAL AUTO'S LTD.
+                    ALL RIGHTS RESERVED.
+                </p>
+
+                <p>
+                    DRIVE YOUR DREAMS.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <script src="JS/loading.js"></script>
+    <script src="JS/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1223 @@
+
+/* ==========================================
+   SANIT GLOBAL AUTO'S LTD
+   PREMIUM AUTOMOBILE DEALERSHIP
+   PHASE 2 - HOMEPAGE
+========================================== */
+
+:root {
+    --black: #080808;
+    --dark: #101010;
+    --dark-grey: #1b1b1b;
+    --gold: #d6a64d;
+    --light-gold: #f5d58b;
+    --white: #ffffff;
+    --grey: #aaaaaa;
+    --border: rgba(214, 166, 77, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   WEBSITE VISIBILITY
+========================================== */
+
+.website {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.website.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.main-header {
+    min-height: 88px;
+    padding: 15px 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: rgba(8, 8, 8, 0.98);
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.brand-emblem {
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+.brand-name {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand-name small {
+    display: block;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+}
+
+
+/* NAVIGATION */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.main-navigation a {
+    color: #dddddd;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.main-navigation a:hover {
+    color: var(--gold);
+}
+
+
+/* SIGN IN */
+
+.header-login {
+    border: 1px solid var(--gold);
+    padding: 12px 23px;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.header-login:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: 1px solid var(--gold);
+
+    width: 42px;
+    height: 38px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: var(--gold);
+}
+
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero {
+    min-height: 690px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 90px 8%;
+
+    background-image: url(
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85"
+    );
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.96) 0%,
+        rgba(0, 0, 0, 0.8) 40%,
+        rgba(0, 0, 0, 0.2) 100%
+    );
+
+    background-image:
+        linear-gradient(
+            0deg,
+            #080808 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95),
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.1)
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-subtitle {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.hero-description {
+    max-width: 510px;
+
+    color: #cccccc;
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-bottom: 35px;
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.gold-button,
+.outline-button {
+    display: inline-block;
+    padding: 17px 25px;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.gold-button {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: bold;
+}
+
+.gold-button:hover {
+    background: var(--light-gold);
+    transform: translateY(-3px);
+}
+
+.outline-button {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.outline-button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+
+/* HERO HIGHLIGHTS */
+
+.hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 45px;
+
+    margin-top: 65px;
+}
+
+.hero-highlights div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hero-highlights strong {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.hero-highlights span {
+    color: #cccccc;
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   GENERAL SECTION HEADINGS
+========================================== */
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+
+    margin-bottom: 40px;
+}
+
+.section-label {
+    display: block;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 4vw, 43px);
+    line-height: 1.2;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.section-heading p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 14px;
+}
+
+.section-heading.centered {
+    display: block;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.text-link {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   VEHICLE COLLECTION
+========================================== */
+
+.collection-section {
+    padding: 105px 7%;
+    background: var(--black);
+}
+
+
+/* COLLECTION FILTERS */
+
+.collection-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 35px;
+}
+
+.filter-button {
+    background: transparent;
+    color: #cccccc;
+
+    border: 1px solid #393939;
+
+    padding: 12px 19px;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-button:hover,
+.filter-button.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+}
+
+
+/* VEHICLE GRID */
+
+.vehicle-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* VEHICLE CARD */
+
+.vehicle-card {
+    background: #151515;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    overflow: hidden;
+
+    transition: 0.35s;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--gold);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.vehicle-card[hidden] {
+    display: none;
+}
+
+
+/* VEHICLE IMAGE */
+
+.vehicle-image {
+    height: 225px;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.vehicle-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s;
+}
+
+.vehicle-card:hover .vehicle-image img {
+    transform: scale(1.07);
+}
+
+
+/* CONDITION LABELS */
+
+.condition-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    padding: 9px 12px;
+
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.condition-label.new {
+    background: #1d633e;
+    color: white;
+}
+
+.condition-label.foreign {
+    background: #284e70;
+    color: white;
+}
+
+.condition-label.local {
+    background: #9b722d;
+    color: white;
+}
+
+
+/* VEHICLE INFORMATION */
+
+.vehicle-information {
+    padding: 23px 20px;
+}
+
+.vehicle-category {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.vehicle-information h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 12px 0 7px;
+}
+
+.vehicle-year {
+    color: var(--grey);
+    font-size: 11px;
+}
+
+
+/* SPECIFICATIONS */
+
+.vehicle-specifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 20px 0;
+
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #333333;
+}
+
+.vehicle-specifications span {
+    color: #bbbbbb;
+    font-size: 9px;
+
+    background: #222222;
+
+    padding: 7px 9px;
+}
+
+
+/* VEHICLE BOTTOM */
+
+.vehicle-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.vehicle-price {
+    color: var(--light-gold);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.vehicle-link {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+.demo-notice {
+    color: #888888;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+
+/* ==========================================
+   VEHICLE CATEGORIES
+========================================== */
+
+.categories-section {
+    padding: 100px 7%;
+    background: #111111;
+}
+
+.category-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.category-card {
+    height: 280px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #222;
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.5s;
+}
+
+.category-card:hover img {
+    transform: scale(1.1);
+}
+
+.category-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        transparent 20%,
+        rgba(0, 0, 0, 0.9)
+    );
+}
+
+.category-card div {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+
+    z-index: 2;
+}
+
+.category-card h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.category-card span {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   WHY CHOOSE US
+========================================== */
+
+.why-section {
+    padding: 105px 7%;
+    background: var(--black);
+}
+
+.benefit-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.benefit-card {
+    padding: 35px 25px;
+
+    background: #151515;
+
+    border: 1px solid var(--border);
+
+    transition: 0.3s;
+}
+
+.benefit-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.benefit-icon {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 32px;
+}
+
+.benefit-card h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin: 22px 0 13px;
+}
+
+.benefit-card p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   TESTIMONIALS
+========================================== */
+
+.testimonial-section {
+    padding: 100px 7%;
+    background: #111111;
+}
+
+.testimonial-placeholder {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    padding: 40px;
+
+    text-align: center;
+
+    background: #181818;
+
+    border: 1px solid var(--border);
+}
+
+.testimonial-stars {
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.testimonial-placeholder h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.testimonial-placeholder p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   NEWSLETTER
+========================================== */
+
+.newsletter-section {
+    padding: 100px 7%;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.88),
+            rgba(0, 0, 0, 0.92)
+        ),
+        url(
+            "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=80"
+        );
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+}
+
+.newsletter-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.newsletter-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 4vw, 42px);
+    line-height: 1.3;
+}
+
+.newsletter-content h2 span {
+    color: var(--gold);
+}
+
+.newsletter-content > p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.newsletter-form {
+    display: flex;
+
+    max-width: 550px;
+
+    margin: 30px auto 0;
+
+    border: 1px solid var(--gold);
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 17px;
+
+    background: rgba(0, 0, 0, 0.7);
+
+    color: white;
+
+    border: none;
+    outline: none;
+
+    font-size: 12px;
+}
+
+.newsletter-form input::placeholder {
+    color: #aaaaaa;
+}
+
+.newsletter-form button {
+    padding: 17px 22px;
+
+    background: var(--gold);
+    color: var(--black);
+
+    border: none;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.newsletter-message {
+    min-height: 20px;
+    color: var(--light-gold);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.main-footer {
+    background: #050505;
+
+    padding: 75px 7% 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 40px;
+
+    padding-bottom: 55px;
+}
+
+.footer-brand {
+    display: inline-block;
+
+    color: var(--gold);
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+
+    margin-bottom: 18px;
+}
+
+.footer-about p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.footer-links h3 {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.footer-links a {
+    color: #aaaaaa;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #292929;
+}
+
+.footer-bottom p {
+    color: #888888;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .main-navigation {
+        gap: 15px;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .main-header {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .menu-toggle {
+        display: flex;
+        order: 2;
+        margin-left: auto;
+    }
+
+    .header-login {
+        order: 3;
+        padding: 10px 13px;
+    }
+
+    .main-navigation {
+        display: none;
+
+        order: 4;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 0;
+
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+    }
+
+    .main-navigation.open {
+        display: flex;
+    }
+
+    .main-navigation a {
+        width: 100%;
+        padding: 13px 5px;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding: 70px 6%;
+        background-position: 65% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95),
+            rgba(0, 0, 0, 0.65)
+        );
+    }
+
+    .hero-highlights {
+        gap: 25px;
+        margin-top: 45px;
+    }
+
+    .collection-section,
+    .categories-section,
+    .why-section,
+    .testimonial-section,
+    .newsletter-section {
+        padding: 75px 5%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .brand-name {
+        font-size: 10px;
+    }
+
+    .brand-name small {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .brand-emblem {
+        width: 37px;
+        height: 37px;
+    }
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-highlights {
+        gap: 20px;
+    }
+
+    .hero-highlights strong {
+        font-size: 17px;
+    }
+
+    .hero-highlights span {
+        font-size: 8px;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-image {
+        height: 230px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .category-card {
+        height: 190px;
+    }
+
+    .category-card h3 {
+        font-size: 17px;
+    }
+
+    .category-card span {
+        font-size: 7px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        border: none;
+        gap: 10px;
+    }
+
+    .newsletter-form input {
+        border: 1px solid var(--gold);
+    }
+
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+/* EMPTY VEHICLE COLLECTION */
+
+.empty-collection {
+    grid-column: 1 / -1;
+
+    padding: 45px 20px;
+
+    text-align: center;
+
+    color: var(--grey);
+
+    background: #151515;
+
+    border: 1px solid var(--border);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   OFFICIAL SANIT GLOBAL AUTO'S LTD LOGO
+========================================== */
+
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.brand {
+    gap: 12px;
+}
+
+@media (max-width: 500px) {
+
+    .brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+}

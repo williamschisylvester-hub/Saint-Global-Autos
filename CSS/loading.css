@@ -1,0 +1,422 @@
+
+/* ==========================================
+   SAINT GLOBAL AUTOS
+   PREMIUM LOGO LOADING SCREEN
+========================================== */
+
+:root {
+    --gold: #D6A64D;
+    --light-gold: #F5D58B;
+    --black: #080808;
+}
+
+
+/* MAIN LOADING SCREEN */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: var(--black);
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.loading-screen.finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* BACKGROUND */
+
+.loading-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #211c12 0%,
+            #100e0a 40%,
+            #050505 100%
+        );
+}
+
+
+/* GOLDEN LIGHT */
+
+.gold-light {
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(214, 166, 77, 0.12),
+        transparent 70%
+    );
+
+    animation: gold-glow 4s ease-in-out infinite;
+}
+
+
+/* CONTENT */
+
+.loading-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    text-align: center;
+}
+
+
+/* COMPANY EMBLEM */
+
+.logo-emblem {
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    margin-bottom: 30px;
+
+    opacity: 0;
+
+    transform: scale(0.5) rotate(-20deg);
+
+    box-shadow:
+        0 0 25px rgba(214, 166, 77, 0.2),
+        inset 0 0 25px rgba(214, 166, 77, 0.1);
+
+    animation: emblem-appear 1.5s ease forwards;
+}
+
+.logo-emblem::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 7px;
+
+    border: 1px solid var(--light-gold);
+    border-radius: 50%;
+}
+
+
+/* EMBLEM LETTERS */
+
+.logo-s,
+.logo-g {
+    color: var(--light-gold);
+
+    font-family: Georgia, serif;
+
+    font-size: 60px;
+    font-weight: bold;
+
+    text-shadow:
+        0 0 15px rgba(214, 166, 77, 0.5);
+}
+
+.logo-s {
+    margin-right: -18px;
+}
+
+.logo-g {
+    margin-top: 18px;
+}
+
+
+/* COMPANY NAME */
+
+.logo-reveal {
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    animation: name-appear 1.5s ease 0.8s forwards;
+}
+
+.logo-reveal h1 {
+    color: var(--light-gold);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(22px, 4vw, 43px);
+
+    letter-spacing: 5px;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 20px rgba(214, 166, 77, 0.25);
+}
+
+
+/* TAGLINE */
+
+.logo-reveal p {
+    color: #c8b58b;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-top: 18px;
+}
+
+
+/* GOLDEN LINE */
+
+.logo-line {
+    width: 0;
+    height: 2px;
+
+    margin: 25px auto;
+
+    background: var(--gold);
+
+    box-shadow: 0 0 15px var(--gold);
+
+    animation: line-appear 1.5s ease 1.5s forwards;
+}
+
+
+/* LOADING INFORMATION */
+
+.loading-information {
+    width: min(400px, 85%);
+
+    margin-top: 35px;
+
+    opacity: 0;
+
+    animation: name-appear 1s ease 1.8s forwards;
+}
+
+
+/* PROGRESS BAR */
+
+.loading-progress {
+    width: 100%;
+    height: 3px;
+
+    background: #29231a;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: var(--gold);
+
+    box-shadow: 0 0 12px var(--gold);
+
+    animation: progress 5s ease forwards;
+}
+
+
+/* LOADING TEXT */
+
+.loading-information p {
+    color: var(--gold);
+
+    font-size: 9px;
+
+    letter-spacing: 5px;
+
+    margin-top: 18px;
+}
+
+
+/* SKIP BUTTON */
+
+.skip-loading {
+    position: absolute;
+
+    right: 30px;
+    bottom: 30px;
+
+    padding: 12px 20px;
+
+    background: transparent;
+
+    border: 1px solid rgba(214, 166, 77, 0.5);
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.skip-loading:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+
+/* ANIMATIONS */
+
+@keyframes emblem-appear {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-20deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+}
+
+
+@keyframes name-appear {
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes line-appear {
+
+    to {
+        width: 130px;
+    }
+
+}
+
+
+@keyframes progress {
+
+    to {
+        width: 100%;
+    }
+
+}
+
+
+@keyframes gold-glow {
+
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .logo-emblem {
+        width: 95px;
+        height: 95px;
+    }
+
+    .logo-s,
+    .logo-g {
+        font-size: 48px;
+    }
+
+    .logo-reveal h1 {
+        letter-spacing: 2px;
+    }
+
+    .logo-reveal p {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .skip-loading {
+        right: 15px;
+        bottom: 15px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gold-light {
+        animation: none;
+    }
+
+}
+
+/* OFFICIAL LOGO ON LOADING SCREEN */
+
+.logo-emblem {
+    width: 180px;
+    height: 180px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.logo-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-emblem .logo-s,
+.logo-emblem .logo-g {
+    display: none;
+}
