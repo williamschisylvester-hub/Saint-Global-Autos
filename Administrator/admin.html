@@ -1,0 +1,1819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SANIT GLOBAL AUTO'S LTD Administrator Dashboard">
+
+    <title>Administrator Dashboard | SANIT GLOBAL AUTO'S LTD</title>
+
+    <!-- ADMINISTRATOR STYLESHEET -->
+    <link rel="stylesheet" href="../CSS/admin.css">
+
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         ADMINISTRATOR LOGIN
+    ======================================= -->
+
+    <section class="admin-login-section" id="adminLoginSection">
+
+        <div class="login-container">
+
+            <div class="login-logo">
+                <img src="../Assets/Logos/sanit-global-logo.jpeg"
+                    alt="SANIT GLOBAL AUTO'S LTD Logo">
+            </div>
+
+            <h1>Administrator Login</h1>
+
+            <p class="login-description">
+                Welcome to the SANIT GLOBAL AUTO'S LTD
+                Administration Portal.
+            </p>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+
+                    <label for="adminEmail">Administrator Email</label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            name="email"
+                            placeholder="Enter administrator email"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="adminPassword">Password</label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="toggleAdminPassword"
+                            aria-label="Show password">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember-option">
+                        <input type="checkbox" id="rememberAdmin">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotAdminPassword">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-button">
+
+                    <span>Access Dashboard</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+                <p class="login-message" id="loginMessage" role="alert"></p>
+
+            </form>
+
+            <div class="login-security">
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Restricted administrator access
+                </span>
+            </div>
+
+            <a href="../index.html" class="back-home-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Homepage
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         ADMINISTRATOR DASHBOARD
+    ======================================= -->
+
+    <div class="admin-layout" id="adminDashboard" style="display: none;">
+
+        <!-- ==================================
+             SIDEBAR
+        =================================== -->
+
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="admin-brand">
+
+                <img src="../Assets/Logos/sanit-global-logo.jpeg"
+                    alt="SANIT GLOBAL AUTO'S LTD Logo">
+
+                <div>
+                    <h2>SANIT GLOBAL</h2>
+                    <span>ADMINISTRATION</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-admin-profile">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div class="admin-profile-info">
+                    <h3 id="sidebarAdminName">Administrator</h3>
+                    <span>System Administrator</span>
+                </div>
+
+                <span class="online-indicator"></span>
+
+            </div>
+
+
+            <nav class="admin-navigation">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#vehicles" class="nav-link" data-section="vehicles">
+                    <i class="fa-solid fa-car"></i>
+                    <span>Vehicle Inventory</span>
+                </a>
+
+                <a href="#add-vehicle" class="nav-link" data-section="add-vehicle">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Add New Vehicle</span>
+                </a>
+
+                <a href="#categories" class="nav-link" data-section="categories">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Categories</span>
+                </a>
+
+
+                <p class="nav-heading">CUSTOMER MANAGEMENT</p>
+
+                <a href="#customers" class="nav-link" data-section="customers">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+
+                <a href="#orders" class="nav-link" data-section="orders">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Orders &amp; Enquiries</span>
+                </a>
+
+                <a href="#payments" class="nav-link" data-section="payments">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <a href="#messages" class="nav-link" data-section="messages">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Messages</span>
+                    <span class="nav-count" id="messageCount">0</span>
+                </a>
+
+
+                <p class="nav-heading">CUSTOMER SERVICES</p>
+
+                <a href="#inspections" class="nav-link" data-section="inspections">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Inspections</span>
+                </a>
+
+                <a href="#enquiries" class="nav-link" data-section="enquiries">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Vehicle Enquiries</span>
+                </a>
+
+                <a href="#requests" class="nav-link" data-section="requests">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span>Car Requests</span>
+                </a>
+
+
+                <p class="nav-heading">SYSTEM</p>
+
+                <a href="#reports" class="nav-link" data-section="reports">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Reports</span>
+                </a>
+
+                <a href="#settings" class="nav-link" data-section="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+
+                <a href="../index.html">
+                    <i class="fa-solid fa-globe"></i>
+                    View Website
+                </a>
+
+                <button type="button" id="adminLogoutButton">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==================================
+             MAIN CONTENT
+        =================================== -->
+
+        <main class="admin-main-content">
+
+            <!-- TOP HEADER -->
+
+            <header class="admin-topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        id="sidebarToggle"
+                        class="sidebar-toggle"
+                        aria-label="Toggle navigation">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div>
+                        <h1 id="pageTitle">Dashboard</h1>
+
+                        <p id="pageSubtitle">
+                            Welcome to your administration dashboard.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button
+                        type="button"
+                        class="notification-button"
+                        id="notificationButton"
+                        aria-label="Notifications">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+                    <div class="topbar-profile">
+
+                        <div class="topbar-avatar">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+
+                        <div>
+                            <h3 id="topbarAdminName">Administrator</h3>
+                            <span>Administrator</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==================================
+                 DASHBOARD SECTIONS
+            =================================== -->
+
+            <div class="admin-content-wrapper">
+
+
+                <!-- ==================================
+                     1. DASHBOARD OVERVIEW
+                =================================== -->
+
+                <section class="admin-section active" id="dashboard">
+
+                    <div class="section-welcome">
+
+                        <div>
+                            <h2>Dashboard Overview</h2>
+
+                            <p>
+                                Monitor your dealership activities
+                                and business performance.
+                            </p>
+                        </div>
+
+                        <div class="dashboard-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span id="dashboardDate">--</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-statistics">
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon gold-icon">
+                                <i class="fa-solid fa-car"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Vehicles</p>
+                                <h3 id="totalVehicles">0</h3>
+                                <span>Registered inventory</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon green-icon">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+
+                            <div>
+                                <p>Vehicles In Stock</p>
+                                <h3 id="vehiclesInStock">0</h3>
+                                <span>Available vehicles</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon red-icon">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </div>
+
+                            <div>
+                                <p>Out Of Stock</p>
+                                <h3 id="vehiclesOutOfStock">0</h3>
+                                <span>Unavailable vehicles</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon blue-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Customers</p>
+                                <h3 id="totalCustomers">0</h3>
+                                <span>Registered customers</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon purple-icon">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Orders</p>
+                                <h3 id="totalOrders">0</h3>
+                                <span>Customer orders</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon orange-icon">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+
+                            <div>
+                                <p>Inspection Requests</p>
+                                <h3 id="totalInspections">0</h3>
+                                <span>Pending and completed</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panels">
+
+                        <div class="dashboard-panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h3>Recent Orders</h3>
+                                    <p>Latest customer orders</p>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="text-action"
+                                    data-section-link="orders">
+                                    View All
+                                </button>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="admin-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Vehicle</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="recentOrdersTable">
+
+                                        <tr>
+                                            <td colspan="4">
+                                                No order records available.
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dashboard-panel">
+
+                            <div class="panel-header">
+
+                                <div>
+                                    <h3>Recent Activities</h3>
+                                    <p>Latest system activities</p>
+                                </div>
+
+                            </div>
+
+                            <div class="activity-list" id="recentActivities">
+
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    <p>
+                                        No recent activities available.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     2. VEHICLE INVENTORY
+                =================================== -->
+
+                <section class="admin-section" id="vehicles">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Vehicle Inventory</h2>
+
+                            <p>
+                                Manage all vehicles listed by
+                                SANIT GLOBAL AUTO'S LTD.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="primary-admin-button"
+                            data-section-link="add-vehicle">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Add Vehicle
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="inventory-summary">
+
+                        <div>
+                            <span>Total Vehicles</span>
+                            <strong id="inventoryTotal">0</strong>
+                        </div>
+
+                        <div>
+                            <span>In Stock</span>
+                            <strong id="inventoryAvailable">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Out Of Stock</span>
+                            <strong id="inventoryUnavailable">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-toolbar">
+
+                        <div class="admin-search-box">
+
+                            <i class="fa-solid fa-search"></i>
+
+                            <input
+                                type="search"
+                                id="vehicleSearch"
+                                placeholder="Search vehicles...">
+
+                        </div>
+
+
+                        <select id="vehicleStockFilter">
+
+                            <option value="all">All Stock Status</option>
+                            <option value="in-stock">In Stock</option>
+                            <option value="out-of-stock">Out Of Stock</option>
+
+                        </select>
+
+
+                        <select id="vehicleConditionFilter">
+
+                            <option value="all">All Conditions</option>
+                            <option value="brand-new">Brand New</option>
+                            <option value="foreign-used">Foreign Used</option>
+                            <option value="nigerian-used">Nigerian Used</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle</th>
+                                        <th>Category</th>
+                                        <th>Condition</th>
+                                        <th>Price</th>
+                                        <th>Availability</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="vehicleInventoryTable">
+
+                                    <tr>
+                                        <td colspan="6">
+                                            No vehicles have been added yet.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     3. ADD / EDIT VEHICLE
+                =================================== -->
+
+                <section class="admin-section" id="add-vehicle">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2 id="vehicleFormTitle">Add New Vehicle</h2>
+
+                            <p>
+                                Add a vehicle to this browser's prototype inventory.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel vehicle-form-panel">
+
+                        <form id="vehicleForm">
+
+                            <input type="hidden" id="vehicleId">
+
+                            <div class="form-section-heading">
+                                <h3>Vehicle Information</h3>
+                                <p>Enter the vehicle's basic information.</p>
+                            </div>
+
+
+                            <div class="admin-form-grid">
+
+                                <div class="form-group">
+                                    <label for="vehicleName">
+                                        Vehicle Name *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="vehicleName"
+                                        placeholder="e.g. Toyota Camry"
+                                        required>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleBrand">
+                                        Vehicle Brand *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="vehicleBrand"
+                                        placeholder="e.g. Toyota"
+                                        required>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleModel">
+                                        Vehicle Model *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="vehicleModel"
+                                        placeholder="e.g. Camry XLE"
+                                        required>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleYear">
+                                        Manufacturing Year *
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="vehicleYear"
+                                        min="1900"
+                                        max="2100"
+                                        placeholder="e.g. 2024"
+                                        required>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehiclePrice">
+                                        Selling Price (₦) (optional)
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="vehiclePrice"
+                                        min="0"
+                                        placeholder="Enter vehicle price">
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleCategory">
+                                        Category *
+                                    </label>
+
+                                    <select id="vehicleCategory" required>
+
+                                        <option value="">Select category</option>
+                                        <option value="sedan">Sedan</option>
+                                        <option value="suv">SUV</option>
+                                        <option value="luxury">Luxury</option>
+                                        <option value="pickup">Pickup Truck</option>
+                                        <option value="electric">Electric Vehicle</option>
+                                        <option value="coupe">Coupe</option>
+                                        <option value="van">Van</option>
+
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleCondition">
+                                        Vehicle Condition *
+                                    </label>
+
+                                    <select id="vehicleCondition" required>
+
+                                        <option value="">Select condition</option>
+
+                                        <option value="brand-new">
+                                            Brand New
+                                        </option>
+
+                                        <option value="foreign-used">
+                                            Foreign Used
+                                        </option>
+
+                                        <option value="nigerian-used">
+                                            Nigerian Used
+                                        </option>
+
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleFuel">
+                                        Fuel Type *
+                                    </label>
+
+                                    <select id="vehicleFuel" required>
+
+                                        <option value="">Select fuel type</option>
+                                        <option value="petrol">Petrol</option>
+                                        <option value="diesel">Diesel</option>
+                                        <option value="electric">Electric</option>
+                                        <option value="hybrid">Hybrid</option>
+
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleTransmission">
+                                        Transmission *
+                                    </label>
+
+                                    <select id="vehicleTransmission" required>
+
+                                        <option value="">Select transmission</option>
+                                        <option value="automatic">Automatic</option>
+                                        <option value="manual">Manual</option>
+
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleMileage">
+                                        Mileage (Kilometres)
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="vehicleMileage"
+                                        min="0"
+                                        placeholder="Enter mileage">
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleColour">
+                                        Exterior Colour
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="vehicleColour"
+                                        placeholder="e.g. Black">
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleEngine">
+                                        Engine / Battery Details
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="vehicleEngine"
+                                        placeholder="e.g. 2.5L or battery capacity">
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleAvailability">
+                                        Stock Availability *
+                                    </label>
+
+                                    <select id="vehicleAvailability" required>
+
+                                        <option value="in-stock">In Stock</option>
+                                        <option value="out-of-stock">Out Of Stock</option>
+
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="vehicleFeatured">
+                                        Featured Vehicle
+                                    </label>
+
+                                    <select id="vehicleFeatured">
+
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+
+                                    </select>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-section-heading">
+                                <h3>Vehicle Description</h3>
+                                <p>
+                                    Describe the vehicle and its features.
+                                </p>
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="vehicleDescription">
+                                    Description *
+                                </label>
+
+                                <textarea
+                                    id="vehicleDescription"
+                                    rows="6"
+                                    placeholder="Enter vehicle description..."
+                                    required></textarea>
+
+                            </div>
+
+
+                            <div class="form-section-heading">
+                                <h3>Vehicle Media</h3>
+                                <p>
+                                    Upload vehicle photographs and videos.
+                                </p>
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="vehicleImages">
+                                    Vehicle Image
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="vehicleImages"
+                                    accept="image/*"
+                                    multiple>
+
+                                <small>
+                                    You can select multiple photographs.
+                                </small>
+
+                                <div class="media-preview" id="vehicleImagePreview"></div>
+
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="vehicleVideos">
+                                    Vehicle Videos
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="vehicleVideos"
+                                    accept="video/*"
+                                    multiple>
+
+                                <div class="media-preview" id="vehicleVideoPreview"></div>
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="reset"
+                                    class="secondary-admin-button"
+                                    id="resetVehicleForm">
+                                    Clear Form
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="primary-admin-button"
+                                    id="saveVehicleButton">
+
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Save Vehicle
+
+                                </button>
+
+                            </div>
+
+
+                            <p class="form-message" id="vehicleFormMessage" role="alert"></p>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     4. CATEGORIES
+                =================================== -->
+
+                <section class="admin-section" id="categories">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Vehicle Categories</h2>
+
+                            <p>
+                                View and manage dealership vehicle categories.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="category-management-grid">
+
+                        <div class="category-management-card">
+                            <i class="fa-solid fa-car-side"></i>
+                            <h3>Sedans</h3>
+                            <p>Passenger cars and saloons.</p>
+                        </div>
+
+                        <div class="category-management-card">
+                            <i class="fa-solid fa-truck-monster"></i>
+                            <h3>SUVs</h3>
+                            <p>Sports utility vehicles.</p>
+                        </div>
+
+                        <div class="category-management-card">
+                            <i class="fa-solid fa-gem"></i>
+                            <h3>Luxury Cars</h3>
+                            <p>Premium luxury automobiles.</p>
+                        </div>
+
+                        <div class="category-management-card">
+                            <i class="fa-solid fa-truck-pickup"></i>
+                            <h3>Pickup Trucks</h3>
+                            <p>Utility and pickup vehicles.</p>
+                        </div>
+
+                        <div class="category-management-card">
+                            <i class="fa-solid fa-bolt"></i>
+                            <h3>Electric Vehicles</h3>
+                            <p>Battery-powered automobiles.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     5. CUSTOMERS
+                =================================== -->
+
+                <section class="admin-section" id="customers">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Customer Management</h2>
+
+                            <p>
+                                View and manage registered customers.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-toolbar">
+
+                        <div class="admin-search-box">
+                            <i class="fa-solid fa-search"></i>
+
+                            <input
+                                type="search"
+                                id="customerSearch"
+                                placeholder="Search customers...">
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Date Registered</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="customersTable">
+
+                                    <tr>
+                                        <td colspan="6">
+                                            No customer records available.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     6. ORDERS
+                =================================== -->
+
+                <section class="admin-section" id="orders">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Customer Enquiries</h2>
+
+                            <p>
+                                Review demo enquiries. No purchase or payment is processed here.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-toolbar">
+
+                        <div class="admin-search-box">
+
+                            <i class="fa-solid fa-search"></i>
+
+                            <input
+                                type="search"
+                                id="orderSearch"
+                                placeholder="Search orders...">
+
+                        </div>
+
+
+                        <select id="orderStatusFilter">
+
+                            <option value="all">All Orders</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Vehicle</th>
+                                        <th>Amount</th>
+                                        <th>Payment</th>
+                                        <th>Order Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="ordersTable">
+
+                                    <tr>
+                                        <td colspan="7">
+                                            No order records available.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     7. PAYMENTS
+                =================================== -->
+
+                <section class="admin-section" id="payments">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Payment Management</h2>
+
+                            <p>
+                                Review payment records and verify
+                                bank transfers.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Payment ID</th>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="paymentsTable">
+
+                                    <tr>
+                                        <td colspan="7">
+                                            No payment records available.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     8. MESSAGES
+                =================================== -->
+
+                <section class="admin-section" id="messages">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Customer Messages</h2>
+
+                            <p>
+                                Communicate with customers and
+                                respond to their messages.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="message-management-layout">
+
+                        <div class="message-list-panel">
+
+                            <div class="message-panel-heading">
+                                <h3>Conversations</h3>
+                            </div>
+
+                            <div id="adminConversationList">
+
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-comments"></i>
+
+                                    <p>
+                                        No conversations available.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="message-chat-panel">
+
+                            <div class="chat-empty-state" id="adminChatEmpty">
+
+                                <i class="fa-regular fa-message"></i>
+
+                                <h3>No Conversation Selected</h3>
+
+                                <p>
+                                    Select a customer conversation
+                                    to view messages.
+                                </p>
+
+                            </div>
+
+
+                            <div
+                                class="admin-chat-interface"
+                                id="adminChatInterface"
+                                style="display: none;">
+
+                                <div class="chat-header">
+                                    <h3 id="chatCustomerName">Customer</h3>
+                                    <span id="chatCustomerEmail"></span>
+                                </div>
+
+                                <div class="chat-messages" id="adminChatMessages"></div>
+
+                                <form id="adminReplyForm">
+
+                                    <input
+                                        type="text"
+                                        id="adminReplyInput"
+                                        placeholder="Write your reply..."
+                                        required>
+
+                                    <button type="submit" aria-label="Send message">
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     9. INSPECTIONS
+                =================================== -->
+
+                <section class="admin-section" id="inspections">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Vehicle Inspection Requests</h2>
+
+                            <p>
+                                Manage customer vehicle inspection
+                                appointments.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Request ID</th>
+                                        <th>Customer</th>
+                                        <th>Vehicle</th>
+                                        <th>Preferred Date</th>
+                                        <th>Preferred Time</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="inspectionsTable">
+
+                                    <tr>
+                                        <td colspan="7">
+                                            No inspection requests available.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     10. VEHICLE ENQUIRIES
+                =================================== -->
+
+                <section class="admin-section" id="enquiries">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Vehicle Enquiries</h2>
+
+                            <p>
+                                Review customer questions about
+                                dealership vehicles.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Enquiry ID</th>
+                                        <th>Customer</th>
+                                        <th>Vehicle</th>
+                                        <th>Message</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="enquiriesTable">
+
+                                    <tr>
+                                        <td colspan="7">
+                                            No enquiries available.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     11. UNAVAILABLE CAR REQUESTS
+                =================================== -->
+
+                <section class="admin-section" id="requests">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Customer Car Requests</h2>
+
+                            <p>
+                                Review requests for vehicles not
+                                currently listed in the inventory.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Request ID</th>
+                                        <th>Customer</th>
+                                        <th>Requested Vehicle</th>
+                                        <th>Budget</th>
+                                        <th>Contact</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="carRequestsTable">
+
+                                    <tr>
+                                        <td colspan="7">
+                                            No vehicle requests available.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     12. REPORTS
+                =================================== -->
+
+                <section class="admin-section" id="reports">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Business Reports</h2>
+
+                            <p>
+                                Review dealership performance and
+                                operational statistics.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-summary-grid">
+
+                        <div class="report-card">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <p>Confirmed Revenue</p>
+                            <h3 id="confirmedRevenue">₦0</h3>
+                        </div>
+
+                        <div class="report-card">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <p>Completed Sales</p>
+                            <h3 id="completedSales">0</h3>
+                        </div>
+
+                        <div class="report-card">
+                            <i class="fa-solid fa-users"></i>
+                            <p>Total Customers</p>
+                            <h3 id="reportCustomers">0</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="panel-header">
+                            <h3>Sales Report</h3>
+                        </div>
+
+                        <div class="report-placeholder" id="salesReport">
+
+                            <i class="fa-solid fa-chart-column"></i>
+
+                            <p>
+                                Sales reports will appear here
+                                when verified transaction data
+                                is connected.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     13. SETTINGS
+                =================================== -->
+
+                <section class="admin-section" id="settings">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Administrator Settings</h2>
+
+                            <p>
+                                Manage your administrator profile
+                                and system preferences.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-grid">
+
+                        <div class="dashboard-panel">
+
+                            <h3>Administrator Profile</h3>
+
+                            <form id="adminProfileForm">
+
+                                <div class="form-group">
+                                    <label for="profileAdminName">
+                                        Administrator Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profileAdminName"
+                                        placeholder="Administrator name">
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="profileAdminEmail">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="profileAdminEmail"
+                                        placeholder="Administrator email">
+                                </div>
+
+
+                                <button type="submit" class="primary-admin-button">
+                                    Save Profile
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <div class="dashboard-panel">
+
+                            <h3>Security Settings</h3>
+
+                            <form id="adminPasswordForm">
+
+                                <div class="form-group">
+                                    <label for="currentAdminPassword">
+                                        Current Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="currentAdminPassword"
+                                        autocomplete="current-password"
+                                        required>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="newAdminPassword">
+                                        New Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="newAdminPassword"
+                                        autocomplete="new-password"
+                                        required>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="confirmAdminPassword">
+                                        Confirm New Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="confirmAdminPassword"
+                                        autocomplete="new-password"
+                                        required>
+                                </div>
+
+
+                                <button type="submit" class="primary-admin-button">
+                                    Update Password
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="settings-message" id="settingsMessage" role="alert"></p>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- ==================================
+                 FOOTER
+            =================================== -->
+
+            <footer class="admin-footer">
+
+                <p>
+                    &copy; <span id="adminFooterYear">2026</span>
+                    SANIT GLOBAL AUTO'S LTD.
+                    All Rights Reserved.
+                </p>
+
+                <span>
+                    Drive Your Dreams. Experience Excellence.
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ======================================
+         VEHICLE DELETE CONFIRMATION MODAL
+    ======================================= -->
+
+    <div class="admin-modal" id="deleteVehicleModal">
+
+        <div class="modal-content">
+
+            <div class="modal-icon danger-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Vehicle?</h2>
+
+            <p>
+                Are you sure you want to remove this vehicle
+                from the dealership inventory?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-admin-button"
+                    id="cancelDeleteVehicle">
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="danger-admin-button"
+                    id="confirmDeleteVehicle">
+                    Delete Vehicle
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         NOTIFICATION CONTAINER
+    ======================================= -->
+
+    <div
+        class="admin-toast-container"
+        id="adminToastContainer"
+        aria-live="polite">
+    </div>
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+
+    <script src="../Shared/config.js"></script>
+    <script src="../Shared/data.js"></script>
+    <script src="../Shared/utilities.js"></script>
+    <script src="../JS/admin.js"></script>
+
+</body>
+
+</html>

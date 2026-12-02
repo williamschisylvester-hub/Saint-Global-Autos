@@ -6,6 +6,11 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
+    /* ======================================
+       1. LOADING SCREEN ELEMENTS
+    ====================================== */
+
     const loadingScreen =
         document.getElementById("loadingScreen");
 
@@ -18,50 +23,138 @@ document.addEventListener("DOMContentLoaded", function () {
     const loadingText =
         document.getElementById("loadingText");
 
+
+    /* ======================================
+       2. INITIAL SETTINGS
+    ====================================== */
+
     let animationFinished = false;
 
+    let loadingTimer = null;
 
-    /* PREVENT SCROLLING DURING LOADING */
+    let hideScreenTimer = null;
+
+    const messageTimers = [];
+
+    const previousBodyOverflow =
+        document.body.style.overflow;
+
+
+    /* ======================================
+       3. CHECK LOADING SCREEN
+    ====================================== */
+
+    if (!loadingScreen) {
+
+        console.log(
+            "SANIT GLOBAL AUTO'S LTD: No loading screen found on this page."
+        );
+
+        return;
+
+    }
+
+
+    /* ======================================
+       4. PREVENT SCROLLING DURING LOADING
+    ====================================== */
 
     document.body.style.overflow = "hidden";
 
 
-    /* LOADING TEXT SEQUENCE */
+    /* ======================================
+       5. LOADING TEXT SEQUENCE
+    ====================================== */
 
     const messages = [
+
         "PREPARING YOUR EXPERIENCE",
+
         "WELCOME TO SANIT GLOBAL AUTO'S LTD",
+
         "EXPERIENCE AUTOMOTIVE EXCELLENCE"
+
     ];
 
-    messages.forEach(function (message, index) {
 
-        setTimeout(function () {
+    if (loadingText) {
 
-            if (!animationFinished) {
-                loadingText.textContent = message;
-            }
+        messages.forEach(function (message, index) {
 
-        }, index * 1500);
+            const messageTimer = setTimeout(function () {
 
-    });
+                if (!animationFinished) {
+
+                    loadingText.textContent = message;
+
+                }
+
+            }, index * 1500);
 
 
-    /* FINISH LOADING */
+            messageTimers.push(messageTimer);
+
+        });
+
+    }
+
+
+
+    /* ======================================
+       6. FINISH LOADING FUNCTION
+    ====================================== */
 
     function finishLoading() {
 
-        if (animationFinished) return;
+        /* PREVENT MULTIPLE EXECUTIONS */
+
+        if (animationFinished) {
+            return;
+        }
+
 
         animationFinished = true;
 
+
+        /* STOP REMAINING TIMERS */
+
+        if (loadingTimer !== null) {
+
+            clearTimeout(loadingTimer);
+
+        }
+
+
+        messageTimers.forEach(function (timer) {
+
+            clearTimeout(timer);
+
+        });
+
+
+        /* START LOADING SCREEN EXIT ANIMATION */
+
         loadingScreen.classList.add("finished");
 
-        website.classList.add("visible");
 
-        document.body.style.overflow = "auto";
+        /* REVEAL WEBSITE */
 
-        setTimeout(function () {
+        if (website) {
+
+            website.classList.add("visible");
+
+        }
+
+
+        /* RESTORE ORIGINAL SCROLL SETTING */
+
+        document.body.style.overflow =
+            previousBodyOverflow;
+
+
+        /* REMOVE LOADING SCREEN AFTER ANIMATION */
+
+        hideScreenTimer = setTimeout(function () {
 
             loadingScreen.style.display = "none";
 
@@ -70,29 +163,56 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* AUTOMATIC LOADING */
+
+    /* ======================================
+       7. CHECK REDUCED MOTION PREFERENCE
+    ====================================== */
 
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
 
-    const loadingDuration = reducedMotion.matches ? 1200 : 6500;
 
-    const loadingTimer = setTimeout(function () {
+    const loadingDuration =
+        reducedMotion.matches ? 1200 : 6500;
+
+
+
+    /* ======================================
+       8. AUTOMATIC LOADING COMPLETION
+    ====================================== */
+
+    loadingTimer = setTimeout(function () {
 
         finishLoading();
 
     }, loadingDuration);
 
 
-    /* SKIP INTRO */
 
-    skipButton.addEventListener("click", function () {
+    /* ======================================
+       9. SKIP INTRO BUTTON
+    ====================================== */
 
-        clearTimeout(loadingTimer);
+    if (skipButton) {
 
-        finishLoading();
+        skipButton.addEventListener("click", function () {
 
-    });
+            finishLoading();
+
+        });
+
+    }
+
+
+
+    /* ======================================
+       10. LOADING CONTROLLER INITIALIZED
+    ====================================== */
+
+    console.log(
+        "SANIT GLOBAL AUTO'S LTD loading controller initialized successfully."
+    );
+
 
 });

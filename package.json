@@ -1,0 +1,9 @@
+{
+  "name": "sanit-global-autos-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local preview server for the SANIT GLOBAL AUTO'S dealership prototype",
+  "scripts": {
+    "start": "node Backend/server.js"
+  }
+}

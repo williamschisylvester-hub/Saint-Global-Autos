@@ -1,0 +1,625 @@
+/* =========================================================
+   SANIT GLOBAL AUTO'S LTD
+   CUSTOMER AUTHENTICATION AND INTERFACE STYLESHEET
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL VARIABLES
+========================================================= */
+
+:root {
+    --gold: #D6A75D;
+    --ink: #111111;
+    --muted: #687078;
+    --paper: #F5F6F8;
+    --line: #E5E7EB;
+}
+
+
+/* =========================================================
+   2. GLOBAL RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   3. CUSTOMER BODY
+========================================================= */
+
+body.customer-page {
+    margin: 0;
+    background: var(--paper);
+    color: #222222;
+    font: 15px/1.55 "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   4. CUSTOMER HEADER
+========================================================= */
+
+.customer-header {
+    background: #101010;
+    color: #FFFFFF;
+    padding: 14px max(5vw, 20px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+/* Customer Brand */
+
+.customer-brand {
+    color: var(--gold);
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+}
+
+
+/* Customer Navigation */
+
+.customer-nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.customer-nav a {
+    color: #EEEEEE;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.customer-nav a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   5. CUSTOMER MAIN CONTENT
+========================================================= */
+
+.customer-main {
+    width: min(1120px, 92%);
+    margin: 36px auto 70px;
+}
+
+
+/* =========================================================
+   6. CUSTOMER CARDS AND PANELS
+========================================================= */
+
+.customer-card,
+.customer-panel {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+
+    box-shadow: 0 10px 30px #1110000B;
+}
+
+
+/* Customer Authentication Card */
+
+.customer-card {
+    max-width: 520px;
+    margin: 36px auto;
+}
+
+
+/* =========================================================
+   7. CUSTOMER HEADINGS
+========================================================= */
+
+.customer-main h1,
+.customer-card h1 {
+    margin: 0 0 8px;
+    color: #151515;
+}
+
+
+/* Muted Text */
+
+.muted {
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   8. CUSTOMER FORMS
+========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+/* Form Fields */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+
+/* Full Width Fields */
+
+.form-field.full {
+    grid-column: 1 / -1;
+}
+
+
+/* Input Fields */
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px 13px;
+
+    border: 1px solid #CCD1D8;
+    border-radius: 7px;
+
+    font: inherit;
+    background: #FFFFFF;
+
+    transition: 0.3s ease;
+}
+
+
+/* Input Focus */
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214, 167, 93, 0.15);
+}
+
+
+/* Textarea */
+
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+/* =========================================================
+   9. CUSTOMER BUTTONS
+========================================================= */
+
+.button-primary,
+.button-secondary,
+.button-danger {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 17px;
+
+    font: inherit;
+    font-weight: 700;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+/* Primary Button */
+
+.button-primary {
+    background: #111111;
+    color: #FFFFFF;
+}
+
+.button-primary:hover {
+    background: #B98B42;
+}
+
+
+/* Secondary Button */
+
+.button-secondary {
+    background: #ECEFF2;
+    color: #222222;
+}
+
+.button-secondary:hover {
+    background: #DDE1E5;
+}
+
+
+/* Danger Button */
+
+.button-danger {
+    background: #A83232;
+    color: #FFFFFF;
+}
+
+.button-danger:hover {
+    background: #852525;
+}
+
+
+/* Disabled Buttons */
+
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   10. BUTTON ROW
+========================================================= */
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   11. NOTIFICATIONS AND MESSAGES
+========================================================= */
+
+.notice {
+    padding: 12px 14px;
+    border-radius: 8px;
+
+    background: #FFF7E8;
+    color: #6D4D1C;
+
+    margin: 15px 0;
+}
+
+
+/* Success Message */
+
+.success-box {
+    color: #17683E;
+    min-height: 24px;
+}
+
+
+/* Error Message */
+
+.error-box {
+    color: #A83232;
+    min-height: 24px;
+}
+
+
+/* =========================================================
+   12. CUSTOMER VEHICLE GRID
+========================================================= */
+
+.customer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 18px;
+    margin-top: 22px;
+}
+
+
+/* Vehicle Card */
+
+.car-tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+
+/* Vehicle Image */
+
+.car-tile img {
+    width: 100%;
+    height: 175px;
+
+    object-fit: cover;
+    background: #DDDDDD;
+}
+
+
+/* Vehicle Card Content */
+
+.car-tile-body {
+    padding: 15px;
+}
+
+.car-tile h3 {
+    margin: 4px 0;
+}
+
+
+/* Vehicle Actions */
+
+.car-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.car-actions > * {
+    flex: 1;
+}
+
+
+/* =========================================================
+   13. CUSTOMER DASHBOARD
+========================================================= */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 22px;
+}
+
+
+/* Dashboard Navigation */
+
+.dashboard-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard-menu a {
+    padding: 10px 12px;
+
+    text-decoration: none;
+    color: #222222;
+
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.dashboard-menu a:hover,
+.dashboard-menu a.active {
+    background: #F5EAD7;
+}
+
+
+/* =========================================================
+   14. CUSTOMER DATA TABLES
+========================================================= */
+
+.data-table-wrap {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+th {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #67707A;
+}
+
+
+/* =========================================================
+   15. APPLICATION TOAST NOTIFICATIONS
+========================================================= */
+
+.app-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 3000;
+
+    max-width: min(400px, 90vw);
+
+    padding: 13px 18px;
+    border-radius: 9px;
+
+    background: #202522;
+    color: #FFFFFF;
+
+    box-shadow: 0 10px 25px #0003;
+
+    opacity: 0;
+    transform: translateY(8px);
+
+    pointer-events: none;
+    transition: 0.2s ease;
+}
+
+
+/* Visible Toast */
+
+.app-toast.visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* Error Toast */
+
+.app-toast[data-type="error"] {
+    background: #8D2727;
+}
+
+
+/* Success Toast */
+
+.app-toast[data-type="success"] {
+    background: #206743;
+}
+
+
+/* =========================================================
+   16. CUSTOMER FOOTER
+========================================================= */
+
+.customer-footer {
+    text-align: center;
+    padding: 22px;
+    color: #707780;
+}
+
+
+/* =========================================================
+   17. TABLET AND MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* Customer Header */
+
+    .customer-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    /* Dashboard Layout */
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Dashboard Navigation */
+
+    .dashboard-menu {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+
+    /* Form Layout */
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field.full {
+        grid-column: auto;
+    }
+
+
+    /* Main Content */
+
+    .customer-main {
+        margin-top: 24px;
+    }
+
+
+    /* Customer Card */
+
+    .customer-card {
+        padding: 21px;
+    }
+
+}
+
+
+/* =========================================================
+   18. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 520px) {
+
+    /* Customer Navigation */
+
+    .customer-nav {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+
+    /* Customer Cards */
+
+    .customer-card,
+    .customer-panel {
+        padding: 18px;
+    }
+
+
+    /* Button Rows */
+
+    .button-row > * {
+        flex: 1;
+    }
+
+
+    /* Vehicle Actions */
+
+    .car-actions {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =========================================================
+   19. ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(214, 167, 93, 0.45);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   20. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

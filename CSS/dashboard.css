@@ -1,0 +1,217 @@
+
+/* ==========================================
+   SANIT GLOBAL AUTO'S LTD
+   CUSTOMER DASHBOARD STYLING
+========================================== */
+
+
+/* ==========================================
+   IMPORT AUTHENTICATION AND CUSTOMER STYLES
+========================================== */
+
+@import url("./auth.css");
+
+
+/* ==========================================
+   CUSTOMER MESSAGES
+========================================== */
+
+.customer-message {
+    padding: 16px 18px;
+    margin: 12px 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #d6a64d;
+
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.customer-message:hover {
+    border-color: #d6a64d;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.customer-message h3 {
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #171717;
+
+    margin: 0 0 8px;
+}
+
+.customer-message p {
+    color: #687078;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin: 6px 0;
+}
+
+
+/* ==========================================
+   DASHBOARD METRIC GRID
+========================================== */
+
+.metric-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(150px, 1fr)
+    );
+
+    gap: 16px;
+
+    margin: 20px 0;
+}
+
+
+/* ==========================================
+   METRIC CARDS
+========================================== */
+
+.metric-card {
+    padding: 22px 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.metric-card:hover {
+    border-color: #d6a64d;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.metric-card strong {
+    display: block;
+
+    color: #b98b42;
+
+    font-family: Georgia, serif;
+    font-size: 27px;
+
+    margin-bottom: 7px;
+}
+
+.metric-card span {
+    display: block;
+
+    color: #687078;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   EMPTY STATES
+========================================== */
+
+.empty-state {
+    padding: 40px 20px;
+
+    text-align: center;
+
+    color: #687078;
+
+    background: #ffffff;
+
+    border: 1px dashed #d6d6d6;
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   STATUS LABELS
+========================================== */
+
+.status-pill {
+    display: inline-block;
+
+    padding: 5px 11px;
+
+    border-radius: 20px;
+
+    background: #f3f4f6;
+
+    color: #555555;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .metric-card {
+        padding: 17px 14px;
+    }
+
+    .metric-card strong {
+        font-size: 23px;
+    }
+
+    .customer-message {
+        padding: 14px;
+    }
+
+    .empty-state {
+        padding: 30px 15px;
+    }
+
+}
+
+
+@media (max-width: 360px) {
+
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .customer-message,
+    .metric-card {
+        transition: none;
+    }
+
+    .metric-card:hover {
+        transform: none;
+    }
+
+}

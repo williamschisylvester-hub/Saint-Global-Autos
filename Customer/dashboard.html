@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Manage your saved vehicles, enquiries and messages at SANIT GLOBAL AUTO'S LTD">
+
+    <title>My Dashboard | SANIT GLOBAL AUTO'S LTD</title>
+
+    <!-- Customer Dashboard Styles -->
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+
+<body class="customer-page" data-page="dashboard">
+
+    <!-- Customer Header -->
+    <header class="customer-header" id="customerHeader">
+    </header>
+
+
+    <!-- Main Customer Dashboard -->
+    <main class="customer-main">
+
+        <!-- Dashboard Welcome Section -->
+        <section class="dashboard-welcome">
+
+            <p class="muted">CUSTOMER AREA</p>
+
+            <h1>
+                Welcome,
+                <span id="welcomeName">there</span>
+            </h1>
+
+            <p class="muted">
+                Manage your saved vehicles and dealership enquiries.
+            </p>
+
+        </section>
+
+
+        <!-- Demo Mode Notice -->
+        <div class="notice">
+            Demo mode: records are saved in your current browser
+            and are not sent to the dealership.
+        </div>
+
+
+        <!-- Customer Dashboard Statistics -->
+        <section class="metric-grid">
+
+            <div class="metric-card">
+
+                <strong id="vehicleCount">0</strong>
+
+                <span>Vehicles in collection</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Saved Vehicles Section -->
+        <section class="customer-panel">
+
+            <h2>Saved vehicles</h2>
+
+            <div
+                class="customer-grid"
+                id="savedVehicles"
+            ></div>
+
+        </section>
+
+
+        <!-- Customer Enquiries Section -->
+        <section class="customer-panel" style="margin-top: 20px;">
+
+            <h2>My enquiries</h2>
+
+            <div class="data-table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Reference</th>
+                            <th>Vehicle</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="customerOrders">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Customer Messages Section -->
+        <section class="customer-panel" style="margin-top: 20px;">
+
+            <h2>Messages</h2>
+
+            <div id="customerMessages">
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Navigation Buttons -->
+        <div class="button-row">
+
+            <a
+                class="button-primary"
+                href="../index.html#collection"
+            >
+                Browse vehicles
+            </a>
+
+            <a
+                class="button-secondary"
+                href="account.html"
+            >
+                Edit my account
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- Customer Footer -->
+    <footer class="customer-footer">
+        SANIT GLOBAL AUTO'S LTD
+    </footer>
+
+
+    <!-- Shared JavaScript Files -->
+    <script src="../Shared/config.js"></script>
+    <script src="../Shared/data.js"></script>
+    <script src="../Shared/utilities.js"></script>
+
+    <!-- Customer Authentication and Dashboard Script -->
+    <script src="../JS/auth.js"></script>
+
+</body>
+
+</html>

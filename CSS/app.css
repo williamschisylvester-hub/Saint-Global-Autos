@@ -1,0 +1,168 @@
+
+/* ==========================================
+   SANIT GLOBAL AUTO'S LTD
+   CUSTOMER APPLICATION STYLES
+========================================== */
+
+
+/* ==========================================
+   VEHICLE SAVE / WISHLIST BUTTON
+========================================== */
+
+.vehicle-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 12px;
+
+    padding: 10px 14px;
+
+    background: transparent;
+
+    border: 1px solid #d6a75d;
+    border-radius: 6px;
+
+    color: #222222;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* SAVED VEHICLE */
+
+.vehicle-save-button[aria-pressed="true"] {
+    background: #fff6e6;
+
+    border-color: #d6a75d;
+
+    color: #815b22;
+}
+
+
+/* HOVER EFFECT */
+
+.vehicle-save-button:hover {
+    background: #f8edda;
+
+    border-color: #b98b42;
+
+    color: #815b22;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.vehicle-save-button:focus-visible {
+    outline: 2px solid #d6a75d;
+    outline-offset: 3px;
+}
+
+
+/* ACTIVE BUTTON */
+
+.vehicle-save-button:active {
+    transform: scale(0.97);
+}
+
+
+/* ==========================================
+   CUSTOMER GRID BUTTONS
+========================================== */
+
+.customer-grid .button-primary {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.customer-grid .button-secondary {
+    border: 1px solid #d6a75d;
+
+    background: transparent;
+
+    color: #815b22;
+
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+
+.customer-grid .button-secondary:hover {
+    background: #fff6e6;
+    border-color: #b98b42;
+}
+
+
+/* BUTTON ACCESSIBILITY */
+
+.customer-grid .button-primary:focus-visible,
+.customer-grid .button-secondary:focus-visible {
+    outline: 2px solid #d6a75d;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   VEHICLE VISIBILITY
+========================================== */
+
+.vehicle-card[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media screen and (max-width: 520px) {
+
+    .vehicle-save-button {
+        width: 100%;
+        justify-content: center;
+
+        padding: 11px;
+    }
+
+    .customer-grid .button-primary,
+    .customer-grid .button-secondary {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vehicle-save-button,
+    .customer-grid .button-secondary {
+        transition: none;
+    }
+
+    .vehicle-save-button:active {
+        transform: none;
+    }
+
+}

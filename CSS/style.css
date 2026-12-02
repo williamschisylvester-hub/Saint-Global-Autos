@@ -2,7 +2,7 @@
 /* ==========================================
    SANIT GLOBAL AUTO'S LTD
    PREMIUM AUTOMOBILE DEALERSHIP
-   PHASE 2 - HOMEPAGE
+   PHASE 3 - VEHICLE DISCOVERY AND EV
 ========================================== */
 
 :root {
@@ -39,7 +39,8 @@ a {
 }
 
 button,
-input {
+input,
+select {
     font: inherit;
 }
 
@@ -95,20 +96,11 @@ img {
     flex-shrink: 0;
 }
 
-.brand-emblem {
-    width: 45px;
-    height: 45px;
-
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: var(--gold);
-    font-family: Georgia, serif;
-    font-size: 18px;
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 8px;
 }
 
 .brand-name {
@@ -132,12 +124,12 @@ img {
 .main-navigation {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 22px;
 }
 
 .main-navigation a {
     color: #dddddd;
-    font-size: 12px;
+    font-size: 11px;
     transition: 0.3s;
 }
 
@@ -219,13 +211,6 @@ img {
     position: absolute;
     inset: 0;
 
-    background: linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.96) 0%,
-        rgba(0, 0, 0, 0.8) 40%,
-        rgba(0, 0, 0, 0.2) 100%
-    );
-
     background-image:
         linear-gradient(
             0deg,
@@ -247,6 +232,7 @@ img {
 }
 
 .hero-subtitle {
+    display: block;
     color: var(--gold);
     font-size: 11px;
     letter-spacing: 5px;
@@ -322,7 +308,7 @@ img {
 .hero-highlights {
     display: flex;
     flex-wrap: wrap;
-    gap: 45px;
+    gap: 40px;
 
     margin-top: 65px;
 }
@@ -410,14 +396,81 @@ img {
 }
 
 
-/* COLLECTION FILTERS */
+/* SEARCH PANEL */
+
+.vehicle-search-panel {
+    margin-bottom: 30px;
+}
+
+.vehicle-search-panel > label,
+.filter-heading,
+.advanced-filter-field label {
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+.vehicle-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    max-width: 700px;
+
+    padding: 0 18px;
+
+    border: 1px solid #393939;
+    background: #151515;
+
+    transition: 0.3s;
+}
+
+.vehicle-search-box:focus-within {
+    border-color: var(--gold);
+}
+
+.search-symbol {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.vehicle-search-box input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 17px 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--white);
+    font-size: 13px;
+}
+
+.vehicle-search-box input::placeholder {
+    color: #888888;
+}
+
+
+/* CONDITION FILTERS */
+
+.filter-group {
+    margin-bottom: 25px;
+}
 
 .collection-filters {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 
-    margin-bottom: 35px;
+    margin-bottom: 15px;
 }
 
 .filter-button {
@@ -440,6 +493,73 @@ img {
     background: var(--gold);
     border-color: var(--gold);
     color: var(--black);
+}
+
+
+/* ADVANCED FILTERS */
+
+.advanced-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 22px;
+
+    background: #111111;
+    border: 1px solid #292929;
+
+    margin-bottom: 25px;
+}
+
+.advanced-filter-field {
+    flex: 1;
+    min-width: 180px;
+}
+
+.advanced-filter-field select {
+    width: 100%;
+
+    padding: 13px;
+
+    background: #1b1b1b;
+    color: var(--white);
+
+    border: 1px solid #444444;
+    outline: none;
+
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.advanced-filter-field select:focus {
+    border-color: var(--gold);
+}
+
+.clear-filters-button {
+    padding: 13px 18px;
+
+    background: transparent;
+    color: var(--gold);
+
+    border: 1px solid var(--gold);
+
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.clear-filters-button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.results-count {
+    color: var(--grey);
+    font-size: 11px;
+    margin-bottom: 20px;
 }
 
 
@@ -532,6 +652,41 @@ img {
 }
 
 
+/* POWERTRAIN LABELS */
+
+.powertrain-label {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+
+    padding: 8px 11px;
+
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.electric-label {
+    background: #176b4b;
+    color: white;
+}
+
+.hybrid-label {
+    background: #315d8a;
+    color: white;
+}
+
+.petrol-label {
+    background: #555555;
+    color: white;
+}
+
+.diesel-label {
+    background: #765b2c;
+    color: white;
+}
+
+
 /* VEHICLE INFORMATION */
 
 .vehicle-information {
@@ -609,6 +764,200 @@ img {
     font-size: 11px;
     line-height: 1.7;
     margin-top: 25px;
+}
+
+
+/* EMPTY COLLECTION */
+
+.empty-collection {
+    grid-column: 1 / -1;
+
+    padding: 45px 20px;
+
+    text-align: center;
+
+    color: var(--grey);
+
+    background: #151515;
+
+    border: 1px solid var(--border);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   DEDICATED ELECTRIC VEHICLE SECTION
+========================================== */
+
+.electric-section {
+    padding: 110px 7%;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(35, 88, 65, 0.18),
+            transparent 45%
+        ),
+        #101512;
+}
+
+.electric-heading {
+    max-width: 750px;
+    margin-bottom: 45px;
+}
+
+.electric-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.2;
+}
+
+.electric-heading h2 span {
+    color: var(--gold);
+}
+
+.electric-heading p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 17px;
+    max-width: 600px;
+}
+
+
+/* ELECTRIC SHOWCASE */
+
+.electric-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.electric-showcase-card {
+    height: 430px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: #202020;
+}
+
+.electric-showcase-card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s;
+}
+
+.electric-showcase-card:hover img {
+    transform: scale(1.07);
+}
+
+.electric-showcase-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 35px;
+
+    background: linear-gradient(
+        transparent 5%,
+        rgba(0, 0, 0, 0.9) 100%
+    );
+}
+
+.electric-card-label {
+    color: var(--light-gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.electric-showcase-overlay h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 38px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.electric-showcase-overlay h3 span {
+    color: var(--gold);
+}
+
+.electric-showcase-overlay p {
+    color: #dddddd;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 20px;
+}
+
+.electric-explore-button {
+    align-self: flex-start;
+
+    padding: 14px 18px;
+
+    background: var(--gold);
+    color: var(--black);
+
+    border: none;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.electric-explore-button:hover {
+    background: var(--light-gold);
+    transform: translateY(-3px);
+}
+
+
+/* ELECTRIC INFORMATION */
+
+.electric-information {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    margin-top: 55px;
+}
+
+.electric-information > div {
+    padding: 25px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.electric-information > div > span {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.electric-information h3 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin: 15px 0 10px;
+}
+
+.electric-information p {
+    color: var(--grey);
+    font-size: 11px;
+    line-height: 1.9;
 }
 
 
@@ -890,9 +1239,9 @@ img {
 .footer-grid {
     display: grid;
 
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr repeat(4, 1fr);
 
-    gap: 40px;
+    gap: 30px;
 
     padding-bottom: 55px;
 }
@@ -962,11 +1311,24 @@ img {
    RESPONSIVE DESIGN
 ========================================== */
 
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
 
     .main-navigation {
-        gap: 15px;
+        gap: 12px;
     }
+
+    .main-navigation a {
+        font-size: 10px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 1050px) {
 
     .vehicle-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -977,6 +1339,10 @@ img {
     }
 
     .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .electric-information {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1025,6 +1391,7 @@ img {
     .main-navigation a {
         width: 100%;
         padding: 13px 5px;
+        font-size: 12px;
     }
 
     .hero {
@@ -1050,13 +1417,22 @@ img {
     .categories-section,
     .why-section,
     .testimonial-section,
-    .newsletter-section {
+    .newsletter-section,
+    .electric-section {
         padding: 75px 5%;
     }
 
     .section-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .electric-showcase-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .electric-showcase-card {
+        height: 380px;
     }
 
     .footer-grid {
@@ -1077,9 +1453,9 @@ img {
         letter-spacing: 2px;
     }
 
-    .brand-emblem {
-        width: 37px;
-        height: 37px;
+    .brand-logo {
+        width: 48px;
+        height: 48px;
     }
 
     .hero {
@@ -1097,6 +1473,11 @@ img {
 
     .hero-description {
         font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .hero-highlights {
@@ -1136,8 +1517,33 @@ img {
         font-size: 7px;
     }
 
-    .benefit-grid {
+    .benefit-grid,
+    .electric-information {
         grid-template-columns: 1fr;
+    }
+
+    .electric-showcase-card {
+        height: 350px;
+    }
+
+    .electric-showcase-overlay {
+        padding: 22px;
+    }
+
+    .electric-showcase-overlay h3 {
+        font-size: 27px;
+    }
+
+    .advanced-filters {
+        padding: 15px;
+    }
+
+    .advanced-filter-field {
+        min-width: 100%;
+    }
+
+    .clear-filters-button {
+        width: 100%;
     }
 
     .newsletter-form {
@@ -1167,7 +1573,9 @@ img {
 }
 
 
-/* ACCESSIBILITY */
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1176,48 +1584,7 @@ img {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
-    }
-
-}
-/* EMPTY VEHICLE COLLECTION */
-
-.empty-collection {
-    grid-column: 1 / -1;
-
-    padding: 45px 20px;
-
-    text-align: center;
-
-    color: var(--grey);
-
-    background: #151515;
-
-    border: 1px solid var(--border);
-
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* ==========================================
-   OFFICIAL SANIT GLOBAL AUTO'S LTD LOGO
-========================================== */
-
-.brand-logo {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-    border-radius: 8px;
-}
-
-.brand {
-    gap: 12px;
-}
-
-@media (max-width: 500px) {
-
-    .brand-logo {
-        width: 48px;
-        height: 48px;
+        animation-duration: 0.01ms !important;
     }
 
 }

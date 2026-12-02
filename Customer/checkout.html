@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Send a vehicle enquiry to SANIT GLOBAL AUTO'S LTD">
+
+    <title>Vehicle Enquiry | SANIT GLOBAL AUTO'S LTD</title>
+
+    <!-- Customer Page Styles -->
+    <link rel="stylesheet" href="../CSS/auth.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+
+<body class="customer-page" data-page="checkout">
+
+    <!-- Customer Header -->
+    <header class="customer-header" id="customerHeader">
+    </header>
+
+
+    <!-- Main Vehicle Enquiry Section -->
+    <main class="customer-main">
+
+        <section class="customer-panel">
+
+            <p class="muted">VEHICLE ENQUIRY</p>
+
+            <h1>Ask us about this vehicle</h1>
+
+
+            <!-- Selected Vehicle Information -->
+            <p>
+                Selected vehicle:
+                <strong id="enquiryVehicle">Loading…</strong>
+            </p>
+
+
+            <!-- Enquiry Notice -->
+            <div class="notice">
+                This form records a demo enquiry on this device.
+                It does not make a purchase or payment.
+            </div>
+
+
+            <!-- Vehicle Enquiry Form -->
+            <form id="enquiryForm">
+
+                <div class="form-field">
+
+                    <label for="enquiryMessage">
+                        What would you like to know?
+                    </label>
+
+                    <textarea
+                        id="enquiryMessage"
+                        required
+                        maxlength="1000"
+                        placeholder="Ask about availability, inspection or vehicle details"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Form Action Buttons -->
+                <div class="button-row">
+
+                    <button
+                        class="button-primary"
+                        type="submit"
+                    >
+                        Save enquiry
+                    </button>
+
+                    <a
+                        class="button-secondary"
+                        href="dashboard.html"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- Shared JavaScript Files -->
+    <script src="../Shared/config.js"></script>
+    <script src="../Shared/data.js"></script>
+    <script src="../Shared/utilities.js"></script>
+
+    <!-- Customer Authentication Script -->
+    <script src="../JS/auth.js"></script>
+
+</body>
+
+</html>
